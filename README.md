@@ -17,10 +17,10 @@ Website von Helix Impulse, gehostet mit GitHub Pages.
 
 3. Nach der DNS-Aktualisierung (Minuten bis einige Stunden) in **Settings → Pages** „Enforce HTTPS“ aktivieren.
 
-## Deutsche Startseite
+## Deutsche Seiten
 
 `index.html` ist die einzige Quelle: Englisch steht im HTML, Deutsch im `DE`-Wörterbuch im Skript.
-`de/index.html` wird daraus erzeugt – nach jeder Änderung an `index.html` ausführen:
+`de/index.html` und `de/teaching-guide.html` (aus den `data-lang="de"`-Texten in `teaching-guide.html`) werden daraus erzeugt – nach jeder Änderung an `index.html` oder `teaching-guide.html` ausführen:
 
 ```
 node tools/build-de.cjs
