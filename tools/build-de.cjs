@@ -45,7 +45,7 @@ const { html, missing } = await page.evaluate((src) => {
   doc.querySelector('script[data-lang-redirect]').remove();
 
   // Paths: the page lives one folder deeper
-  const fix = (v) => /^(https?:|mailto:|#|\.\.\/|data:)/.test(v) ? v : '../' + v;
+  const fix = (v) => /^(https?:|mailto:|#|\/|\.\.\/|data:)/.test(v) ? v : '../' + v;
   doc.querySelectorAll('[src], [href], [poster]').forEach(el => {
     for (const a of ['src', 'href', 'poster']) if (el.hasAttribute(a)) el.setAttribute(a, fix(el.getAttribute(a)));
   });
