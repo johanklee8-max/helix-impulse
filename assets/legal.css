@@ -3,7 +3,7 @@
   --bg: #071018; --bg-2: #0c1824; --surf: #10202e;
   --line: rgba(150, 196, 224, .18);
   --ink: #e8f2f8; --muted: #8ea4b5;
-  --accent: #3ec6ff;
+  --accent: #55c9f9;
   --font: "DM Sans", "Segoe UI", sans-serif;
   color-scheme: dark;
 }
@@ -41,3 +41,5 @@ footer a:hover { color: var(--ink); }
 [hidden] { display: none !important; }
 @media (max-width: 640px) { .back { display: none; } }
 .social { display: inline-flex; gap: 8px; align-items: center; } .social a, .mobile-menu .social a.soc { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); transition: color .2s, box-shadow .2s; } .social a:hover, .mobile-menu .social a.soc:hover { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .social svg { width: 19px; height: 19px; fill: currentColor; } .mobile-menu .social { margin-top: 20px; gap: 10px; } @media (max-width: 640px) { .top-social { display: none; } }
+.brand .brand-logo { display: block; height: 40px; width: auto; margin: 0; }
+@media (max-width: 640px) { .brand .brand-logo { height: 32px; margin: 0; } }
