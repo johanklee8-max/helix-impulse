@@ -180,6 +180,8 @@
     .tut-link { display: flex; align-items: center; gap: 16px; margin-top: 32px; padding: 16px 20px; max-width: 560px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surf) 92%, transparent); color: var(--ink); text-decoration: none; transition: border-color .15s ease; }
     .tut-link:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
     .tut-link .ico { margin: 0; flex: none; }
+    .guide-link { margin-top: 12px; }
+    @media (max-width: 640px) { .hero-actions .hero-guide { display: none; } }
     .tut-link strong { display: block; }
     .tut-link strong + span { color: var(--muted); font-size: 15px; }
     .tut-arrow { margin-left: auto; color: var(--accent); font-size: 20px; transition: transform .15s ease; }
@@ -537,7 +539,7 @@
       <div class="hero-actions">
         <a class="btn cta" href="#contact" data-i18n="hero.cta">Contact us</a>
         <a class="btn cta ghost" href="/demo" data-i18n="hero.cta3">Try the demo</a>
-        <a class="btn cta ghost" href="teaching-guide.html" data-i18n="hero.cta2">Teaching guide</a>
+        <a class="btn cta ghost hero-guide" href="teaching-guide.html" data-i18n="hero.cta2">Teaching guide</a>
       </div>
       <a class="team-strip" href="#team">
         <span class="faces" aria-hidden="true">
@@ -600,6 +602,11 @@
       <a class="tut-link" href="tutorials.html">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4V8Z"/></svg></span>
         <span><strong data-i18n="tl.title">Tutorials</strong><span data-i18n="tl.text">Short videos that explain the simulation step by step.</span></span>
+        <span class="tut-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="tut-link guide-link" href="teaching-guide.html">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"/><path d="M8 7h7M8 11h5"/></svg></span>
+        <span><strong data-i18n="gl.title">Teaching guide</strong><span data-i18n="gl.text">Course formats, team sizes and classroom setup.</span></span>
         <span class="tut-arrow" aria-hidden="true">→</span>
       </a>
     </div>
@@ -795,6 +802,7 @@
       'te.3t': 'Business Schools', 'te.3p': 'Für Bachelor, Master, MBA und Executive Education.',
       'vid.play': 'Überblick in 30 Sekunden ansehen',
       'vid.round': 'In 30 Sekunden sehen, wie die Simulation funktioniert',
+      'gl.title': 'Lehrhandbuch', 'gl.text': 'Kursformate, Teamgrößen und Raumaufbau.',
       'tl.title': 'Tutorials', 'tl.text': 'Kurze Videos, die die Simulation Schritt für Schritt erklären.',
       'ct.nextTitle': 'So geht es weiter', 'ct.n1': 'Sie senden uns Ihre Anfrage.', 'ct.n2': 'Wir melden uns persönlich bei Ihnen.', 'ct.n3': 'Gemeinsam finden wir das passende Setup für Ihren Kurs – mit Empfehlungen für Ihr Format.',
       'te.formatsTitle': 'Kursformate',
