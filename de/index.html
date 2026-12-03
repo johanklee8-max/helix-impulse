@@ -152,7 +152,7 @@
 
     /* Helix motif from the logo behind the tinted sections, alternating sides */
     #about, #history, #faq { position: relative; overflow: hidden; }
-    #about::before, #history::before, #faq::before { content: ""; position: absolute; top: 50%; width: 340px; height: 880px; background: url("../assets/logo-mark.png") no-repeat center / contain; opacity: .065; pointer-events: none; }
+    #about::before, #history::before, #faq::before { content: ""; position: absolute; top: 50%; width: 340px; height: 880px; background: url("../assets/logo-mark.svg") no-repeat center / contain; opacity: .065; pointer-events: none; }
     #history::before { right: max(-120px, calc((100vw - 1100px) / 2 - 200px)); transform: translateY(-50%) rotate(8deg); }
     #about::before, #faq::before { left: max(-120px, calc((100vw - 1100px) / 2 - 200px)); transform: translateY(-50%) rotate(-8deg) scaleX(-1); }
     #about .wrap, #history .wrap, #faq .wrap { position: relative; }
@@ -282,6 +282,8 @@
     .mobile-menu .menu-demo { margin-top: 20px; }
     .mobile-menu .menu-demo + .btn { margin-top: 10px; }
     @media (max-width: 640px) { .topbar-demo { display: none; } }
+    .brand-logo { display: block; height: 40px; width: auto; }
+    @media (max-width: 640px) { .brand-logo { height: 32px; } }
   </style>
   <script src="../assets/analytics.js" defer=""></script>
   <script type="application/ld+json">
@@ -487,7 +489,7 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#top"><img class="brand-mark" src="../assets/logo-mark.png" alt="" width="14" height="36">Helix<span>Impulse</span></a>
+    <a class="brand" href="#top"><img class="brand-logo" src="../assets/logo-horizontal.svg" alt="Helix Impulse" width="147" height="40"></a>
     <div class="row">
       <nav class="nav" aria-label="Hauptmenü">
         <a href="#about" data-i18n="nav.about">Über uns</a>
@@ -521,7 +523,7 @@
 
   <main id="top">
     <div class="hero wrap">
-      <img class="hero-logo" src="../assets/logo-mark.png" alt="Helix Impulse" width="50" height="128">
+      <img class="hero-logo" src="../assets/logo-mark.svg" alt="Helix Impulse" width="51" height="128">
       <div class="tag" data-i18n="hero.tag">Marketing-Unternehmenssimulation für die Hochschullehre</div>
       <h1 data-i18n="hero.title">Strategie lernt man, indem man entscheidet.</h1>
       <p class="lead" data-i18n="hero.lead">Eine teambasierte Marketing- und Strategiesimulation für Hochschulen und Business Schools – von Lehrenden für Lehrende.</p>
