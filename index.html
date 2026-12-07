@@ -11,11 +11,11 @@
     (function () {
       var p = new URLSearchParams(location.search).get('lang'), s = null;
       try { s = localStorage.getItem('helix-locale'); } catch (e) {}
-      if (p === 'de' || (!p && s === 'de')) location.replace('de/' + location.hash);
+      if (p === 'de' || (!p && s === 'de')) location.replace('/de' + location.hash);
     })();
   </script>
   <link rel="alternate" hreflang="en" href="https://www.heliximpulse.com/">
-  <link rel="alternate" hreflang="de" href="https://www.heliximpulse.com/de/">
+  <link rel="alternate" hreflang="de" href="https://www.heliximpulse.com/de">
   <link rel="alternate" hreflang="x-default" href="https://www.heliximpulse.com/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -876,14 +876,14 @@
     // Capture the English markup so switching back restores it.
     document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML; });
 
-    // English lives at /, German at /de/ (generated from this file by tools/build-de.cjs).
+    // English lives at /, German at /de (generated from this file by tools/build-de.cjs).
     const lang = document.documentElement.lang === 'de' ? 'de' : 'en';
     const t = (k) => (lang === 'de' ? DE : EN)[k] ?? EN[k];
 
     document.querySelectorAll('.locale button').forEach(b => b.addEventListener('click', () => {
       const next = b.dataset.lang;
       try { localStorage.setItem('helix-locale', next); } catch (e) {}
-      if (next !== lang) location.href = (next === 'de' ? 'de/' : '../') + location.hash;
+      if (next !== lang) location.href = (next === 'de' ? '/de' : '/') + location.hash;
     }));
 
     document.getElementById('y').textContent = new Date().getFullYear();

@@ -40,16 +40,16 @@ const { html, missing } = await page.evaluate((src) => {
   meta('meta[name="description"]', DE['meta.desc']);
   meta('meta[property="og:title"]', DE['meta.title']);
   meta('meta[property="og:description"]', DE['meta.desc']);
-  meta('meta[property="og:url"]', BASE + 'de/');
-  doc.querySelector('link[rel="canonical"]').href = BASE + 'de/';
+  meta('meta[property="og:url"]', BASE + 'de');
+  doc.querySelector('link[rel="canonical"]').href = BASE + 'de';
   doc.querySelector('script[data-lang-redirect]').remove();
 
-  // Paths: the page lives one folder deeper
-  const fix = (v) => /^(https?:|mailto:|#|\/|\.\.\/|data:)/.test(v) ? v : '../' + v;
+  // Paths: root-absolute, so the page works at /de and /de/ alike (Vercel serves /de)
+  const fix = (v) => /^(https?:|mailto:|#|\/|data:)/.test(v) ? v : '/' + v;
   doc.querySelectorAll('[src], [href], [poster]').forEach(el => {
     for (const a of ['src', 'href', 'poster']) if (el.hasAttribute(a)) el.setAttribute(a, fix(el.getAttribute(a)));
   });
-  doc.querySelectorAll('style').forEach(st => { st.textContent = st.textContent.replace(/url\("assets\//g, 'url("../assets/'); });
+  doc.querySelectorAll('style').forEach(st => { st.textContent = st.textContent.replace(/url\("assets\//g, 'url("/assets/'); });
 
   // Language switch shows German as active
   doc.querySelectorAll('.locale button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === 'de')));

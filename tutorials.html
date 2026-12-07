@@ -418,10 +418,10 @@
         document.querySelectorAll('[data-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-lang') !== lang; });
         document.querySelectorAll('.locale button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === lang)); });
         try { localStorage.setItem('helix-locale', lang); } catch (e) {}
-        // Links to the home page go to the German page (/de/) when German is active
+        // Links to the home page go to the German page (/de) when German is active
         document.querySelectorAll('a[data-home], a[href="./"], a[href^="./#"]').forEach(function (a) {
           if (!a.dataset.home) a.dataset.home = a.getAttribute('href');
-          a.setAttribute('href', lang === 'de' ? a.dataset.home.replace('./', './de/') : a.dataset.home);
+          a.setAttribute('href', lang === 'de' ? '/de' + a.dataset.home.slice(2) : a.dataset.home);
         });
       }
       document.querySelectorAll('.locale button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
