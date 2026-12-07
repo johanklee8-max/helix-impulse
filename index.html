@@ -35,8 +35,8 @@
       --bg: #071018; --bg-2: #0c1824; --surf: #10202e; --surf-2: #162838;
       --line: rgba(150, 196, 224, .18);
       --ink: #e8f2f8; --muted: #8ea4b5;
-      --accent: #3ec6ff; --accent-ink: #041018;
-      --glow: rgba(62, 198, 255, .16);
+      --accent: #55c9f9; --accent-ink: #041018;
+      --glow: rgba(85, 201, 249, .16);
       --font: "DM Sans", "Segoe UI", sans-serif;
       color-scheme: dark;
     }
@@ -77,10 +77,10 @@
 
     /* Buttons */
     .btn {
-      background: linear-gradient(180deg, #6ad4ff, #2eb4ef); color: var(--accent-ink);
+      background: var(--accent); color: var(--accent-ink);
       border: 0; padding: 10px 16px; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 650; cursor: pointer;
       min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
-      text-decoration: none; box-shadow: 0 8px 22px rgba(46, 180, 239, .22);
+      text-decoration: none; box-shadow: 0 8px 22px rgba(85, 201, 249, .22);
     }
     .btn:hover { filter: brightness(1.05); }
     .topbar-contact .short { display: none; }
@@ -160,7 +160,7 @@
 
     /* Helix motif from the logo behind the tinted sections, alternating sides */
     #about, #history, #faq { position: relative; overflow: hidden; }
-    #about::before, #history::before, #faq::before { content: ""; position: absolute; top: 50%; width: 340px; height: 880px; background: url("assets/logo-mark.png") no-repeat center / contain; opacity: .065; pointer-events: none; }
+    #about::before, #history::before, #faq::before { content: ""; position: absolute; top: 50%; width: 340px; height: 880px; background: url("assets/logo-mark.svg") no-repeat center / contain; opacity: .065; pointer-events: none; }
     #history::before { right: max(-120px, calc((100vw - 1100px) / 2 - 200px)); transform: translateY(-50%) rotate(8deg); }
     #about::before, #faq::before { left: max(-120px, calc((100vw - 1100px) / 2 - 200px)); transform: translateY(-50%) rotate(-8deg) scaleX(-1); }
     #about .wrap, #history .wrap, #faq .wrap { position: relative; }
@@ -170,7 +170,7 @@
     .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); box-shadow: 0 30px 80px -30px var(--glow); background: #050b12; }
     .video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
     .video-play { position: absolute; inset: 0; display: flex; flex-direction: row; align-items: flex-end; justify-content: flex-start; gap: 12px; padding: 0 0 20px 20px; border: 0; background: linear-gradient(180deg, transparent 60%, rgba(4, 10, 18, .7)); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-    .video-play svg { width: 52px; height: 52px; padding: 15px 13px 15px 17px; border-radius: 50%; background: linear-gradient(180deg, #6ad4ff, #2eb4ef); fill: var(--accent-ink); box-shadow: 0 10px 30px rgba(46, 180, 239, .35); transition: transform .2s ease; }
+    .video-play svg { width: 52px; height: 52px; padding: 15px 13px 15px 17px; border-radius: 50%; background: var(--accent); fill: var(--accent-ink); box-shadow: 0 10px 30px rgba(85, 201, 249, .35); transition: transform .2s ease; }
     .video-play:hover svg, .video-play:focus-visible svg { transform: scale(1.08); }
     .video-play:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
     .video-frame.playing .video-play { display: none; }
@@ -180,6 +180,8 @@
     .tut-link { display: flex; align-items: center; gap: 16px; margin-top: 32px; padding: 16px 20px; max-width: 560px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surf) 92%, transparent); color: var(--ink); text-decoration: none; transition: border-color .15s ease; }
     .tut-link:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
     .tut-link .ico { margin: 0; flex: none; }
+    .guide-link { margin-top: 12px; }
+    @media (max-width: 640px) { .hero-actions .hero-guide { display: none; } }
     .tut-link strong { display: block; }
     .tut-link strong + span { color: var(--muted); font-size: 15px; }
     .tut-arrow { margin-left: auto; color: var(--accent); font-size: 20px; transition: transform .15s ease; }
@@ -290,6 +292,8 @@
     .mobile-menu .menu-demo { margin-top: 20px; }
     .mobile-menu .menu-demo + .btn { margin-top: 10px; }
     @media (max-width: 640px) { .topbar-demo { display: none; } }
+    .brand-logo { display: block; height: 40px; width: auto; }
+    @media (max-width: 640px) { .brand-logo { height: 32px; } }
   </style>
   <script src="assets/analytics.js" defer></script>
   <script type="application/ld+json">
@@ -494,7 +498,7 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#top"><img class="brand-mark" src="assets/logo-mark.png" alt="" width="14" height="36">Helix<span>Impulse</span></a>
+    <a class="brand" href="#top"><img class="brand-logo" src="assets/logo-horizontal.svg" alt="Helix Impulse" width="160" height="40"></a>
     <div class="row">
       <nav class="nav" aria-label="Main">
         <a href="#about" data-i18n="nav.about">About</a>
@@ -528,13 +532,14 @@
 
   <main id="top">
     <div class="hero wrap">
-      <img class="hero-logo" src="assets/logo-mark.png" alt="Helix Impulse" width="50" height="128">
+      <img class="hero-logo" src="assets/logo-mark.svg" alt="Helix Impulse" width="51" height="128">
       <div class="tag" data-i18n="hero.tag">Marketing business simulation for higher education</div>
       <h1 data-i18n="hero.title">Strategy is learned by making decisions.</h1>
       <p class="lead" data-i18n="hero.lead">A team-based marketing and strategy simulation for universities and business schools – built by educators, for educators.</p>
       <div class="hero-actions">
         <a class="btn cta" href="#contact" data-i18n="hero.cta">Contact us</a>
-        <a class="btn cta ghost" href="teaching-guide.html" data-i18n="hero.cta2">Teaching guide</a>
+        <a class="btn cta ghost" href="/demo" data-i18n="hero.cta3">Try the demo</a>
+        <a class="btn cta ghost hero-guide" href="teaching-guide.html" data-i18n="hero.cta2">Teaching guide</a>
       </div>
       <a class="team-strip" href="#team">
         <span class="faces" aria-hidden="true">
@@ -597,6 +602,11 @@
       <a class="tut-link" href="tutorials.html">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4V8Z"/></svg></span>
         <span><strong data-i18n="tl.title">Tutorials</strong><span data-i18n="tl.text">Short videos that explain the simulation step by step.</span></span>
+        <span class="tut-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="tut-link guide-link" href="teaching-guide.html">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"/><path d="M8 7h7M8 11h5"/></svg></span>
+        <span><strong data-i18n="gl.title">Teaching guide</strong><span data-i18n="gl.text">Course formats, team sizes and classroom setup.</span></span>
         <span class="tut-arrow" aria-hidden="true">→</span>
       </a>
     </div>
@@ -777,7 +787,7 @@
       'hero.title': 'Strategie lernt man, indem man entscheidet.',
       'hero.lead': 'Eine teambasierte Marketing- und Strategiesimulation für Hochschulen und Business Schools – von Lehrenden für Lehrende.',
       'hero.secondary': 'Mehr erfahren',
-      'hero.cta': 'Kontakt aufnehmen', 'hero.cta2': 'Zum Lehrhandbuch',
+      'hero.cta': 'Kontakt aufnehmen', 'hero.cta2': 'Zum Lehrhandbuch', 'hero.cta3': 'Demo testen',
       'hero.strip': '<strong>Über 20 Jahre</strong> Erfahrung mit Unternehmenssimulationen · Zum Team',
       'ab.tag': 'Über uns', 'ab.title': 'Unternehmensstrategie und Marketing zum Erleben',
       'ab.p1': 'Helix Impulse ist eine Unternehmenssimulation für Hochschulen, Business Schools und berufliche Weiterbildung. Sie macht Unternehmensstrategie und Marketing durch wettbewerbsorientierte Entscheidungen im Team erlebbar.',
@@ -792,6 +802,7 @@
       'te.3t': 'Business Schools', 'te.3p': 'Für Bachelor, Master, MBA und Executive Education.',
       'vid.play': 'Überblick in 30 Sekunden ansehen',
       'vid.round': 'In 30 Sekunden sehen, wie die Simulation funktioniert',
+      'gl.title': 'Lehrhandbuch', 'gl.text': 'Kursformate, Teamgrößen und Raumaufbau.',
       'tl.title': 'Tutorials', 'tl.text': 'Kurze Videos, die die Simulation Schritt für Schritt erklären.',
       'ct.nextTitle': 'So geht es weiter', 'ct.n1': 'Sie senden uns Ihre Anfrage.', 'ct.n2': 'Wir melden uns persönlich bei Ihnen.', 'ct.n3': 'Gemeinsam finden wir das passende Setup für Ihren Kurs – mit Empfehlungen für Ihr Format.',
       'te.formatsTitle': 'Kursformate',
