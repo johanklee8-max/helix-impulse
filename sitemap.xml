@@ -4,14 +4,14 @@
     <loc>https://www.heliximpulse.com/</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.heliximpulse.com/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.heliximpulse.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.heliximpulse.com/de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.heliximpulse.com/"/>
   </url>
   <url>
-    <loc>https://www.heliximpulse.com/de/</loc>
+    <loc>https://www.heliximpulse.com/de</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.heliximpulse.com/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.heliximpulse.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.heliximpulse.com/de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.heliximpulse.com/"/>
   </url>
   <url>
@@ -20,6 +20,16 @@
   </url>
   <url>
     <loc>https://www.heliximpulse.com/teaching-guide.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.heliximpulse.com/teaching-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.heliximpulse.com/de/teaching-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.heliximpulse.com/teaching-guide.html"/>
+  </url>
+  <url>
+    <loc>https://www.heliximpulse.com/de/teaching-guide.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.heliximpulse.com/teaching-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.heliximpulse.com/de/teaching-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.heliximpulse.com/teaching-guide.html"/>
   </url>
 </urlset>

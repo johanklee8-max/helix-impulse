@@ -39,12 +39,12 @@
     (function () {
       var lang = null;
       try { lang = localStorage.getItem('helix-locale'); } catch (e) {}
-      if (!lang) lang = /^de\b/i.test(navigator.language || '') || location.pathname.indexOf('/de/') === 0 ? 'de' : 'en';
+      if (!lang) lang = /^de\b/i.test(navigator.language || '') || location.pathname.indexOf('/de') === 0 ? 'de' : 'en';
       if (lang !== 'de') return;
       document.documentElement.lang = 'de';
       document.title = 'Seite nicht gefunden – Helix Impulse';
       document.querySelectorAll('[data-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-lang') !== 'de'; });
-      document.querySelector('[data-home]').setAttribute('href', '/de/');
+      document.querySelector('[data-home]').setAttribute('href', '/de');
     })();
   </script>
 </body>
