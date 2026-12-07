@@ -7,12 +7,23 @@
   <meta name="description" content="How to teach with a business simulation: experiential learning, course formats from a 90-minute seminar to an intensive week, team sizes and classroom setup.">
   <meta name="theme-color" content="#071018">
   <link rel="canonical" href="https://www.heliximpulse.com/teaching-guide.html">
+  <link rel="alternate" hreflang="en" href="https://www.heliximpulse.com/teaching-guide.html">
+  <link rel="alternate" hreflang="de" href="https://www.heliximpulse.com/de/teaching-guide.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.heliximpulse.com/teaching-guide.html">
+  <script data-lang-redirect>
+    // Visitors who chose German (or open ?lang=de) get the German page.
+    (function () {
+      var p = new URLSearchParams(location.search).get('lang'), s = null;
+      try { s = localStorage.getItem('helix-locale'); } catch (e) {}
+      if (p === 'de' || (!p && s === 'de')) location.replace('/de/teaching-guide.html' + location.hash);
+    })();
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Helix Impulse">
   <meta property="og:title" content="Teaching guide – Helix Impulse">
   <meta property="og:description" content="How to teach with a business simulation: experiential learning, course formats from a 90-minute seminar to an intensive week, team sizes and classroom setup.">
   <meta property="og:url" content="https://www.heliximpulse.com/teaching-guide.html">
-  <meta property="og:image" content="https://www.heliximpulse.com/assets/og-image.png">
+  <meta property="og:image" content="https://www.heliximpulse.com/assets/og-teaching-guide.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -423,24 +434,15 @@
   <script>
     // Same language preference as the home page: ?lang=de, then the stored choice, otherwise English.
     (function () {
-      var titles = { en: 'Teaching guide – Helix Impulse', de: 'Lehrhandbuch – Helix Impulse' };
-      function setLang(lang) {
-        lang = lang === 'de' ? 'de' : 'en';
-        document.documentElement.lang = lang;
-        document.title = titles[lang];
-        document.querySelectorAll('[data-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-lang') !== lang; });
-        document.querySelectorAll('.locale button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === lang)); });
-        try { localStorage.setItem('helix-locale', lang); } catch (e) {}
-        // Links to the home page go to the German page (/de) when German is active
-        document.querySelectorAll('a[data-home], a[href="./"], a[href^="./#"]').forEach(function (a) {
-          if (!a.dataset.home) a.dataset.home = a.getAttribute('href');
-          a.setAttribute('href', lang === 'de' ? '/de' + a.dataset.home.slice(2) : a.dataset.home);
+      // English lives at /teaching-guide.html, German at /de/teaching-guide.html (built by tools/build-de.cjs)
+      var PAGE = document.documentElement.lang === 'de' ? 'de' : 'en';
+      document.querySelectorAll('.locale button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.set === PAGE));
+        b.addEventListener('click', function () {
+          try { localStorage.setItem('helix-locale', b.dataset.set); } catch (e) {}
+          if (b.dataset.set !== PAGE) location.href = (b.dataset.set === 'de' ? '/de/teaching-guide.html' : '/teaching-guide.html') + location.hash;
         });
-      }
-      document.querySelectorAll('.locale button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
-      var initial = new URLSearchParams(location.search).get('lang');
-      if (!initial) { try { initial = localStorage.getItem('helix-locale'); } catch (e) {} }
-      setLang(initial);
+      });
 
       // Teaching guide: open the section an anchor points to
       function openFromHash() {
