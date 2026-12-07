@@ -11,11 +11,11 @@
     (function () {
       var p = new URLSearchParams(location.search).get('lang'), s = null;
       try { s = localStorage.getItem('helix-locale'); } catch (e) {}
-      if (p === 'de' || (!p && s === 'de')) location.replace('de/' + location.hash);
+      if (p === 'de' || (!p && s === 'de')) location.replace('/de' + location.hash);
     })();
   </script>
   <link rel="alternate" hreflang="en" href="https://www.heliximpulse.com/">
-  <link rel="alternate" hreflang="de" href="https://www.heliximpulse.com/de/">
+  <link rel="alternate" hreflang="de" href="https://www.heliximpulse.com/de">
   <link rel="alternate" hreflang="x-default" href="https://www.heliximpulse.com/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -181,7 +181,6 @@
     .tut-link:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
     .tut-link .ico { margin: 0; flex: none; }
     .guide-link { margin-top: 12px; }
-    @media (max-width: 640px) { .hero-actions .hero-guide { display: none; } }
     .tut-link strong { display: block; }
     .tut-link strong + span { color: var(--muted); font-size: 15px; }
     .tut-arrow { margin-left: auto; color: var(--accent); font-size: 20px; transition: transform .15s ease; }
@@ -539,7 +538,6 @@
       <div class="hero-actions">
         <a class="btn cta" href="#contact" data-i18n="hero.cta">Contact us</a>
         <a class="btn cta ghost" href="/demo" data-i18n="hero.cta3">Try the demo</a>
-        <a class="btn cta ghost hero-guide" href="teaching-guide.html" data-i18n="hero.cta2">Teaching guide</a>
       </div>
       <a class="team-strip" href="#team">
         <span class="faces" aria-hidden="true">
@@ -787,7 +785,7 @@
       'hero.title': 'Strategie lernt man, indem man entscheidet.',
       'hero.lead': 'Eine teambasierte Marketing- und Strategiesimulation für Hochschulen und Business Schools – von Lehrenden für Lehrende.',
       'hero.secondary': 'Mehr erfahren',
-      'hero.cta': 'Kontakt aufnehmen', 'hero.cta2': 'Zum Lehrhandbuch', 'hero.cta3': 'Demo testen',
+      'hero.cta': 'Kontakt aufnehmen', 'hero.cta3': 'Demo testen',
       'hero.strip': '<strong>Über 20 Jahre</strong> Erfahrung mit Unternehmenssimulationen · Zum Team',
       'ab.tag': 'Über uns', 'ab.title': 'Unternehmensstrategie und Marketing zum Erleben',
       'ab.p1': 'Helix Impulse ist eine Unternehmenssimulation für Hochschulen, Business Schools und berufliche Weiterbildung. Sie macht Unternehmensstrategie und Marketing durch wettbewerbsorientierte Entscheidungen im Team erlebbar.',
@@ -876,14 +874,14 @@
     // Capture the English markup so switching back restores it.
     document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML; });
 
-    // English lives at /, German at /de/ (generated from this file by tools/build-de.cjs).
+    // English lives at /, German at /de (generated from this file by tools/build-de.cjs).
     const lang = document.documentElement.lang === 'de' ? 'de' : 'en';
     const t = (k) => (lang === 'de' ? DE : EN)[k] ?? EN[k];
 
     document.querySelectorAll('.locale button').forEach(b => b.addEventListener('click', () => {
       const next = b.dataset.lang;
       try { localStorage.setItem('helix-locale', next); } catch (e) {}
-      if (next !== lang) location.href = (next === 'de' ? 'de/' : '../') + location.hash;
+      if (next !== lang) location.href = (next === 'de' ? '/de' : '/') + location.hash;
     }));
 
     document.getElementById('y').textContent = new Date().getFullYear();
