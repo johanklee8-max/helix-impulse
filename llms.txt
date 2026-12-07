@@ -19,7 +19,7 @@ Helix Impulse is developed by Helix Impulse GbR (Niestetal, Germany). The founde
 ## Pages
 
 - [Home](https://www.heliximpulse.com/): overview, teaching formats, team, FAQ and contact form
-- [Startseite (Deutsch)](https://www.heliximpulse.com/de/): German version of the home page
+- [Startseite (Deutsch)](https://www.heliximpulse.com/de): German version of the home page
 - [Tutorials](https://www.heliximpulse.com/tutorials.html): video tutorials on the simulation (welcome, target groups, marketing, production, sales, lab, research, controlling, finance)
 - [Teaching guide](https://www.heliximpulse.com/teaching-guide.html): how to teach with a business simulation – experiential learning (Kolb), course formats (90-minute seminar with one round per session, five-day intensive week with 8–12 rounds), team sizes (typically 4–6 teams of 3–6 students per market; parallel markets for larger groups) and classroom setup
 - [Lehrhandbuch (Deutsch)](https://www.heliximpulse.com/de/teaching-guide.html): German version of the teaching guide

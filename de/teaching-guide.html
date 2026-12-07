@@ -17,13 +17,13 @@
   <meta property="og:url" content="https://www.heliximpulse.com/de/teaching-guide.html">
   <meta property="og:image" content="https://www.heliximpulse.com/assets/og-teaching-guide-de.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="stylesheet" href="../assets/fonts.css">
-  <link rel="stylesheet" href="../assets/legal.css">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/assets/legal.css">
   <style>
-    :root { --surf-2: #162838; --accent-ink: #041018; --glow: rgba(62, 198, 255, .16); }
+    :root { --surf-2: #162838; --accent-ink: #041018; --glow: rgba(85, 201, 249, .16); }
     html { background: var(--bg); }
     body {
       min-height: 100vh;
@@ -51,7 +51,7 @@
     .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); box-shadow: 0 24px 60px -30px var(--glow); background: #050b12; }
     .video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
     .video-play { position: absolute; inset: 0; display: flex; flex-direction: row; align-items: flex-end; justify-content: flex-start; gap: 12px; padding: 0 0 16px 16px; border: 0; background: linear-gradient(180deg, transparent 60%, rgba(4, 10, 18, .7)); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .video-play svg { width: 46px; height: 46px; padding: 13px 11px 13px 15px; border-radius: 50%; background: linear-gradient(180deg, #6ad4ff, #2eb4ef); fill: var(--accent-ink); box-shadow: 0 10px 30px rgba(46, 180, 239, .35); transition: transform .2s ease; }
+    .video-play svg { width: 46px; height: 46px; padding: 13px 11px 13px 15px; border-radius: 50%; background: var(--accent); fill: var(--accent-ink); box-shadow: 0 10px 30px rgba(85, 201, 249, .35); transition: transform .2s ease; }
     .video-play:hover svg, .video-play:focus-visible svg { transform: scale(1.08); }
     .video-play:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
     .video-play span { padding-bottom: 12px; }
@@ -60,7 +60,7 @@
     .tut-cta { margin-top: 56px; padding: 22px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); }
     .tut-cta h2 { font-size: 18px; margin: 0 0 4px; }
     .tut-cta p { margin: 0; }
-    .btn { background: linear-gradient(180deg, #6ad4ff, #2eb4ef); color: var(--accent-ink); border: 0; padding: 10px 16px; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 650; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 8px 22px rgba(46, 180, 239, .22); }
+    .btn { background: var(--accent); color: var(--accent-ink); border: 0; padding: 10px 16px; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 650; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 8px 22px rgba(85, 201, 249, .22); }
 
     @media (max-width: 760px) {
       .tut-grid { grid-template-columns: 1fr; }
@@ -175,7 +175,8 @@
     .mobile-menu a:not(.btn):hover, .mobile-menu a[aria-current="page"] { color: var(--accent); }
     .mobile-menu .btn { margin-top: 20px; justify-content: center; }
     @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-    @media (max-width: 1220px) { .nav { display: none; } .menu-toggle { display: inline-block; } }
+    @media (max-width: 1240px) { .nav { display: none; } .menu-toggle { display: inline-block; } }
+    .nav a, .topbar-contact { white-space: nowrap; }
     @media (max-width: 640px) {
       .mobile-menu { padding: 4px 16px 20px; }
       .brand .brand-mark { height: 30px; margin-right: 8px; }
@@ -185,8 +186,14 @@
       .topbar-contact .short { display: inline; }
       .row { gap: 4px; }
     }
+    .topbar-demo { min-height: 40px; padding: 8px 16px; font-size: 15px; }
+    .mobile-menu .menu-demo { margin-top: 20px; }
+    .mobile-menu .menu-demo + .btn { margin-top: 10px; }
+    @media (max-width: 640px) { .topbar-demo { display: none; } }
+    .brand-logo { display: block; height: 40px; width: auto; }
+    @media (max-width: 640px) { .brand-logo { height: 32px; } }
   </style>
-  <script src="../assets/analytics.js" defer=""></script>
+  <script src="/assets/analytics.js" defer=""></script>
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -226,37 +233,35 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./"><img class="brand-mark" src="../assets/logo-mark.png" alt="" width="14" height="36">Helix<span>Impulse</span></a>
+    <a class="brand" href="/de"><img class="brand-logo" src="/assets/logo-horizontal.svg" alt="Helix Impulse" width="160" height="40"></a>
     <div class="row">
       <nav class="nav" aria-label="Hauptmenü">
-        <a href="./#about">Über uns</a>
-        <a href="./#teaching">Lehre</a>
-        <a href="./#history">Geschichte</a>
-        <a href="./#team">Team</a>
-        <a href="./#faq">FAQ</a>
-        <a href="./#contact">Kontakt</a>
-        <a href="../tutorials.html">Tutorials</a>
-        <a href="teaching-guide.html" aria-current="page">Lehrhandbuch</a>
+        <a href="/de#about">Über uns</a>
+        <a href="/de#teaching">Lehre</a>
+        <a href="/de#team">Team</a>
+        <a href="/de#faq">FAQ</a>
+        <a href="/tutorials.html">Tutorials</a>
+        <a href="/de/teaching-guide.html" aria-current="page">Lehrhandbuch</a>
       </nav>
       <span class="social top-social"><a class="soc" href="https://www.linkedin.com/company/heliximpulse/" target="_blank" rel="noopener" aria-label="Helix Impulse auf LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.25H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.14V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75Z"></path></svg></a><a class="soc" href="https://www.instagram.com/heliximpulse/" target="_blank" rel="noopener" aria-label="Helix Impulse auf Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67 0 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"></path></svg></a></span>
       <div class="locale" role="group" aria-label="Sprache">
         <button type="button" data-set="en" aria-pressed="true">EN</button>
         <button type="button" data-set="de" aria-pressed="false">DE</button>
       </div>
-      <a class="btn topbar-contact" href="./#contact"><span class="long">Kontakt aufnehmen</span><span class="short">Kontakt</span></a>
+      <a class="btn ghost topbar-demo" href="/demo">Demo</a>
+      <a class="btn topbar-contact" href="/de#contact"><span class="long">Kontakt aufnehmen</span><span class="short">Kontakt</span></a>
       <button type="button" class="menu-toggle" aria-label="Menü" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
     </div>
     <nav class="mobile-menu" id="mobile-menu" aria-label="Hauptmenü" hidden="">
-      <a href="./#about">Über uns</a>
-      <a href="./#teaching">Lehre</a>
-      <a href="./#history">Geschichte</a>
-      <a href="./#team">Team</a>
-      <a href="./#faq">FAQ</a>
-      <a href="./#contact">Kontakt</a>
-      <a href="../tutorials.html">Tutorials</a>
-      <a href="teaching-guide.html" aria-current="page">Lehrhandbuch</a>
+      <a href="/de#about">Über uns</a>
+      <a href="/de#teaching">Lehre</a>
+      <a href="/de#team">Team</a>
+      <a href="/de#faq">FAQ</a>
+      <a href="/tutorials.html">Tutorials</a>
+      <a href="/de/teaching-guide.html" aria-current="page">Lehrhandbuch</a>
       <span class="social"><a class="soc" href="https://www.linkedin.com/company/heliximpulse/" target="_blank" rel="noopener" aria-label="Helix Impulse auf LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.25H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.14V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75Z"></path></svg></a><a class="soc" href="https://www.instagram.com/heliximpulse/" target="_blank" rel="noopener" aria-label="Helix Impulse auf Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67 0 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"></path></svg></a></span>
-      <a class="btn" href="./#contact">Kontakt aufnehmen</a>
+      <a class="btn ghost menu-demo" href="/demo">Demo</a>
+      <a class="btn" href="/de#contact">Kontakt aufnehmen</a>
     </nav>
   </header>
 
@@ -396,10 +401,10 @@
           <h3>Handouts zum Weitergeben</h3>
           <p class="muted">Die Inhalte des Lehrhandbuchs als kurze PDFs. (auf Englisch)</p>
           <div class="downloads">
-            <a href="../assets/guides/what-is-a-business-simulation.pdf" download=""><span>Was ist eine Unternehmenssimulation?</span><span>PDF · 3 Seiten</span></a>
-            <a href="../assets/guides/what-is-experiential-learning.pdf" download=""><span>Was ist erfahrungsbasiertes Lernen?</span><span>PDF · 2 Seiten</span></a>
-            <a href="../assets/guides/course-formats.pdf" download=""><span>Kursformate</span><span>PDF · 4 Seiten</span></a>
-            <a href="../assets/guides/classroom-setup.pdf" download=""><span>Raum und Gruppen</span><span>PDF · 3 Seiten</span></a>
+            <a href="/assets/guides/what-is-a-business-simulation.pdf" download=""><span>Was ist eine Unternehmenssimulation?</span><span>PDF · 3 Seiten</span></a>
+            <a href="/assets/guides/what-is-experiential-learning.pdf" download=""><span>Was ist erfahrungsbasiertes Lernen?</span><span>PDF · 2 Seiten</span></a>
+            <a href="/assets/guides/course-formats.pdf" download=""><span>Kursformate</span><span>PDF · 4 Seiten</span></a>
+            <a href="/assets/guides/classroom-setup.pdf" download=""><span>Raum und Gruppen</span><span>PDF · 3 Seiten</span></a>
           </div>
           <button type="button" class="g-bottom-close">Weniger anzeigen<i aria-hidden="true"></i></button>
         </div>
@@ -408,13 +413,13 @@
 
     <div class="tut-cta">
       <div><h2>Sie planen einen Kurs mit Helix Impulse?</h2><p class="muted">Erzählen Sie uns von Ihrem Format – wir melden uns persönlich bei Ihnen.</p></div>
-      <a class="btn" href="./#contact">Kontakt aufnehmen</a>
+      <a class="btn" href="/de#contact">Kontakt aufnehmen</a>
     </div>
   </main>
 
   <footer>
     <span>© <span data-year="">2026</span> Helix Impulse</span>
-    <span><a href="./">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span>
+    <span><a href="/de">Startseite</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span>
     <span class="social"><a href="https://www.linkedin.com/company/heliximpulse/" target="_blank" rel="noopener" aria-label="Helix Impulse auf LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.25H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.14V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75Z"></path></svg></a><a href="https://www.instagram.com/heliximpulse/" target="_blank" rel="noopener" aria-label="Helix Impulse auf Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67 0 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"></path></svg></a></span>
   </footer>
 
@@ -427,7 +432,7 @@
         b.setAttribute('aria-pressed', String(b.dataset.set === PAGE));
         b.addEventListener('click', function () {
           try { localStorage.setItem('helix-locale', b.dataset.set); } catch (e) {}
-          if (b.dataset.set !== PAGE) location.href = (b.dataset.set === 'de' ? 'de/teaching-guide.html' : '../teaching-guide.html') + location.hash;
+          if (b.dataset.set !== PAGE) location.href = (b.dataset.set === 'de' ? '/de/teaching-guide.html' : '/teaching-guide.html') + location.hash;
         });
       });
 
@@ -459,7 +464,7 @@
       menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
       document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('.topbar')) setMenu(false); });
-      matchMedia('(min-width: 1221px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
+      matchMedia('(min-width: 1241px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
 
       // Poster with a play button; native controls once a video plays, and only one plays at a time
       document.querySelectorAll('.video-frame').forEach(function (frame) {

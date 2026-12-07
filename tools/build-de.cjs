@@ -41,16 +41,16 @@ const { html, missing } = await page.evaluate((src) => {
   meta('meta[name="description"]', DE['meta.desc']);
   meta('meta[property="og:title"]', DE['meta.title']);
   meta('meta[property="og:description"]', DE['meta.desc']);
-  meta('meta[property="og:url"]', BASE + 'de/');
-  doc.querySelector('link[rel="canonical"]').href = BASE + 'de/';
+  meta('meta[property="og:url"]', BASE + 'de');
+  doc.querySelector('link[rel="canonical"]').href = BASE + 'de';
   doc.querySelector('script[data-lang-redirect]').remove();
 
-  // Paths: the page lives one folder deeper
-  const fix = (v) => /^(https?:|mailto:|#|\.\.\/|data:|teaching-guide\.html)/.test(v) ? v : '../' + v;
+  // Paths: root-absolute, so the page works at /de and /de/ alike (Vercel serves /de)
+  const fix = (v) => /^(https?:|mailto:|#|\/|data:)/.test(v) ? v : (/^teaching-guide\.html/.test(v) ? '/de/' : '/') + v;
   doc.querySelectorAll('[src], [href], [poster]').forEach(el => {
     for (const a of ['src', 'href', 'poster']) if (el.hasAttribute(a)) el.setAttribute(a, fix(el.getAttribute(a)));
   });
-  doc.querySelectorAll('style').forEach(st => { st.textContent = st.textContent.replace(/url\("assets\//g, 'url("../assets/'); });
+  doc.querySelectorAll('style').forEach(st => { st.textContent = st.textContent.replace(/url\("assets\//g, 'url("/assets/'); });
 
   // Language switch shows German as active
   doc.querySelectorAll('.locale button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === 'de')));
@@ -101,8 +101,8 @@ const guide = await page.evaluate((src) => {
   meta('meta[property="og:image"]', BASE + 'assets/og-teaching-guide-de.png');
   doc.querySelector('link[rel="canonical"]').href = URL;
   doc.querySelector('script[data-lang-redirect]').remove();
-  // One folder deeper; ./ (home) and teaching-guide.html (this page) resolve to the German versions
-  const fix = (v) => /^(https?:|mailto:|#|\.\.\/|\.\/|data:|teaching-guide\.html)/.test(v) ? v : '../' + v;
+  // Root-absolute paths; ./ (home) and teaching-guide.html (this page) point to the German versions
+  const fix = (v) => /^(https?:|mailto:|#|\/|data:)/.test(v) ? v : /^\.\//.test(v) ? '/de' + v.slice(1).replace(/^\/(?=#|$)/, '') : (/^teaching-guide\.html/.test(v) ? '/de/' : '/') + v;
   doc.querySelectorAll('[src], [href], [poster]').forEach(el => {
     for (const a of ['src', 'href', 'poster']) if (el.hasAttribute(a)) el.setAttribute(a, fix(el.getAttribute(a)));
   });
