@@ -5,7 +5,7 @@ const { join } = require('node:path');
 
 const IMAGES = [
   ['og-teaching-guide.png', 'For educators', 'Teaching guide', 'Teaching with a business simulation – formats, team sizes, classroom setup'],
-  ['og-teaching-guide-de.png', 'Für Lehrende', 'Lehrhandbuch', 'Lehren mit einer Unternehmenssimulation – Formate, Teamgrößen, Raumaufbau'],
+  ['og-teaching-guide-de.png', 'Für Lehrende', 'Lehrhandbuch', 'Lehren mit einem Planspiel – Formate, Teamgrößen, Raumaufbau'],
 ];
 
 (async () => {

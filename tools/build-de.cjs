@@ -82,7 +82,7 @@ const guide = await page.evaluate((src) => {
   const BASE = 'https://www.heliximpulse.com/';
   const URL = BASE + 'de/teaching-guide.html';
   const TITLE = 'Lehrhandbuch – Helix Impulse';
-  const DESC = 'So lehren Sie mit einer Unternehmenssimulation: erfahrungsbasiertes Lernen, Kursformate vom 90-Minuten-Seminar bis zur Intensivwoche, Teamgrößen und Raumaufbau.';
+  const DESC = 'So setzen Sie ein Planspiel (Unternehmenssimulation) in der Lehre ein: erfahrungsbasiertes Lernen, Kursformate vom 90-Minuten-Seminar bis zur Intensivwoche, Teamgrößen und Raumaufbau.';
   const doc = new DOMParser().parseFromString(src, 'text/html');
   doc.querySelectorAll('[data-lang="en"]').forEach(el => el.remove());
   doc.querySelectorAll('[data-lang="de"]').forEach(el => el.replaceWith(...el.childNodes));
@@ -108,8 +108,8 @@ const guide = await page.evaluate((src) => {
   });
   const ld = doc.querySelector('script[type="application/ld+json"]');
   const data = JSON.parse(ld.textContent);
-  Object.assign(data, { headline: 'Lehren mit einer Unternehmenssimulation – ein Handbuch für Lehrende', description: DESC, url: URL, inLanguage: 'de',
-    about: ['Unternehmenssimulation', 'Erfahrungsbasiertes Lernen', 'Marketing-Lehre'] });
+  Object.assign(data, { headline: 'Lehren mit einem Planspiel – ein Handbuch für Lehrende', description: DESC, url: URL, inLanguage: 'de',
+    about: ['Planspiel', 'Unternehmenssimulation', 'Erfahrungsbasiertes Lernen', 'Marketing-Lehre'] });
   ld.textContent = '\n' + JSON.stringify(data, null, 1).replace(/<\//g, '<\\/') + '\n  ';
   const left = [...doc.body.querySelectorAll('*')].filter(e => !['SCRIPT', 'STYLE'].includes(e.tagName) && /Teaching guide|Read more|Show less/.test(e.childNodes.length === 1 ? e.textContent : '')).length;
   return { html: '<!doctype html>\n' + doc.documentElement.outerHTML + '\n', left };
