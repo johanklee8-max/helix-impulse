@@ -14,7 +14,7 @@ const TUTORIALS = [
   ['controlling', 'Controlling', 'The Controlling tab', '08', '2:35'],
   ['finance', 'Finance', 'The Finance tab', '09', '2:57'],
   // Seminar videos for lecturers: the sixth value is the tag text above the title
-  ['seminar-set-up', 'Set up your seminar', '', '1', '2:15', 'For lecturers · Part 1 of 3'],
+  ['seminar-set-up', 'Set up your seminar', '', '1', '2:46', 'For lecturers · Part 1 of 3'],
   ['seminar-participants-and-teams', 'Participants and teams', '', '2', '3:00', 'For lecturers · Part 2 of 3'],
   ['seminar-run', 'Run your seminar', '', '3', '3:49', 'For lecturers · Part 3 of 3'],
 ];
