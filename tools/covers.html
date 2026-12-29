@@ -36,7 +36,7 @@
   <div class="line"></div>
   <script>
     var q = new URLSearchParams(location.search);
-    document.getElementById('tag').textContent = 'Tutorial ' + q.get('n') + ' · ' + q.get('d') + ' min';
+    document.getElementById('tag').textContent = (q.get('tag') || ('Tutorial ' + q.get('n'))) + ' · ' + q.get('d') + ' min';
     var t = document.getElementById('t'); t.textContent = q.get('t'); if (q.get('t').length > 14) t.className = 'long';
     document.getElementById('s').textContent = q.get('s') || '';
   </script>
